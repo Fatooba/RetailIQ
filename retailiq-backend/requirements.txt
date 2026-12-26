@@ -1,0 +1,11 @@
+flask
+flask-cors
+pandas
+openpyxl
+xlrd
+pymongo
+python-dotenv
+pyjwt
+firebase-admin
+numpy
+gunicorn

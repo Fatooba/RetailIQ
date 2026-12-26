@@ -1,0 +1,33 @@
+@"
+# Python virtual environments
+venv/
+.venv/
+retailiq-backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+firebase_service_account.json
+
+# Node / Frontend build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Runtime uploads & logs
+uploads/
+*.log
+
+# OS / Editor files
+.DS_Store
+.vscode/
+.idea/
+"@ | Out-File -FilePath .gitignore -Encoding utf8

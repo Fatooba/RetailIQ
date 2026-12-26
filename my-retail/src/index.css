@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset !important;
+    -webkit-text-fill-color: var(--color-text-pri) !important;
+    caret-color: var(--color-text-pri);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@theme {
+  /* Backgrounds & Surfaces */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #071A1D;
+  --color-bg-deep: #050F11;
+  --color-surface: #0E2026;
+  --color-surface-mid: #102A30;
+  --color-surface-hi: #153340;
+
+  /* Borders */
+  --color-border: #1B3A42;
+  --color-border-hi: #244A56;
+
+  /* Brand Accents */
+  --color-primary: #00D47E;
+  --color-primary-hi: #00E187;
+  --color-primary-dim: #059669;
+  --color-teal: #025864;
+  --color-deep: #025864;
+  --color-glow: #00FFA3;
+
+  /* Text */
+  --color-text-pri: #FFFFFF;
+  --color-text-sec: #8FA3AD;
+  --color-text-mut: #4A6572;
+
+  /* Semantic Chart & Status Colors */
+  --color-revenue: #3B82F6;
+  --color-profit: #10B981;
+  --color-profit-neg: #EF4444;
+  --color-quantity: #8B5CF6;
+  --color-discount: #F59E0B;
+  --color-neutral: #06B6D4;
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+  --color-warn: #F59E0B;
+  --color-info: #06B6D4;
+}
