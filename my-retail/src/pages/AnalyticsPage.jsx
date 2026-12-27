@@ -38,7 +38,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import Sidebar from "../pages/Sidebar";
 import { T, CAT8, HEAT, TIP_STYLE } from "../theme/tokens";
 
-const API = "http://localhost:5000";
+const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
 
 // Helper for translucent backgrounds using CSS variables
 const alpha = (color, pct) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;

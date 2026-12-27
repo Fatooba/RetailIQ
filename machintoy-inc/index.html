@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MachinToy Inc. — Pixel Toy Factory Tycoon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="brand">
+          <span class="brand-badge">MT</span>
+          <div>
+            <h1>MachinToy Inc.</h1>
+            <div id="factory-subtitle" class="subtitle">Classic Toy Workshop</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill cash-pill" title="Current Cash">
+          <span class="stat-icon">$</span>
+          <div>
+            <div class="stat-label">CASH</div>
+            <div id="stat-cash" class="stat-value">$0</div>
+          </div>
+        </div>
+        <div class="stat-pill rate-pill" title="Estimated Income Per Second">
+          <span class="stat-icon">⚡</span>
+          <div>
+            <div class="stat-label">INCOME / SEC</div>
+            <div id="stat-cps" class="stat-value">$0/s</div>
+          </div>
+        </div>
+        <div class="stat-pill toys-pill" title="Total Toys Sold">
+          <span class="stat-icon">★</span>
+          <div>
+            <div class="stat-label">TOYS SOLD</div>
+            <div id="stat-sold" class="stat-value">0</div>
+          </div>
+        </div>
+        <div class="stat-pill prestige-pill" title="Permanent Prestige Multiplier">
+          <span class="stat-icon">⚙</span>
+          <div>
+            <div class="stat-label">GOLDEN GEARS</div>
+            <div id="stat-gears" class="stat-value">0 (1.0x)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-boost" class="pixel-btn btn-accent" title="Click or press Space to turbo-boost machines!">
+          ⚡ OVERDRIVE <span id="boost-timer"></span>
+        </button>
+        <button id="btn-sound" class="pixel-btn btn-secondary" title="Toggle 8-bit Sound">🔊</button>
+        <button id="btn-save" class="pixel-btn btn-secondary" title="Manual Save">💾</button>
+      </div>
+    </header>
+
+    <!-- Main Content: Factory Canvas + Management Side Panel -->
+    <main id="main-layout">
+      <!-- Left: 2D Side-View Factory Canvas -->
+      <section id="factory-stage">
+        <div class="stage-topbar">
+          <div id="factory-tabs" class="factory-tabs"></div>
+          <div class="stage-hint">💡 Click machines to speed up! Click falling coins &amp; mystery crates!</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="factory-canvas" width="960" height="540"></canvas>
+          <div id="floating-toast" class="floating-toast hidden"></div>
+        </div>
+        <div class="stage-footer">
+          <div class="active-toy-banner">
+            <span>Currently Producing:</span>
+            <strong id="active-toy-name">Wooden Duck</strong>
+            <span id="active-toy-value" class="tag">$10 / toy</span>
+            <span id="active-toy-speed" class="tag">1.0x speed</span>
+          </div>
+          <div class="factory-level-bar">
+            <span>Factory Tier: <strong id="factory-tier">Lv. 1</strong></span>
+            <span>Line Output: <strong id="line-output">0 toys/min</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Tycoon Management Panel -->
+      <aside id="management-panel">
+        <nav class="panel-tabs">
+          <button class="panel-tab active" data-tab="toys">🧸 Toys</button>
+          <button class="panel-tab" data-tab="machines">⚙ Machines</button>
+          <button class="panel-tab" data-tab="workers">👷 Workers</button>
+          <button class="panel-tab" data-tab="factories">🏭 Empire</button>
+        </nav>
+
+        <div id="tab-content" class="tab-content">
+          <!-- Populated dynamically by game.js -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Offline Earnings / Prestige Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h2 id="modal-title">Welcome Back!</h2>
+      <p id="modal-body"></p>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

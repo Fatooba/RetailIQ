@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinselWorks - Cozy Holiday Toy Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Clean, Unbloated Top HUD -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <div class="brand-badge">
+          <img id="icon-brand" class="pixel-icon lg" alt="TinselWorks emblem" />
+        </div>
+        <div class="brand-text">
+          <h1>TINSELWORKS</h1>
+          <span id="mode-badge" class="mode-pill">COZY WORKSHOP</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card" id="hud-coins-card">
+          <img id="icon-coin" class="pixel-icon md" alt="Gold Coins" />
+          <div class="stat-info">
+            <span class="stat-label">GOLD</span>
+            <span id="stat-coins" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <img id="icon-rate" class="pixel-icon md" alt="Coins per second" />
+          <div class="stat-info">
+            <span class="stat-label">PER SEC</span>
+            <span id="stat-cps" class="stat-value">0.0</span>
+          </div>
+        </div>
+
+        <div class="stat-card goal-card hidden" id="hud-goal-card">
+          <img id="icon-goal" class="pixel-icon md" alt="Sleigh Goal" />
+          <div class="stat-info">
+            <span class="stat-label">GRAND SLEIGH</span>
+            <div class="goal-bar-wrap">
+              <div id="goal-bar-fill" class="goal-bar-fill"></div>
+              <span id="goal-bar-text" class="goal-bar-text">0 / 35,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <div id="timer-pill" class="timer-pill hidden">
+          <img id="icon-clock" class="pixel-icon sm" alt="Timer" />
+          <span id="stat-timer">00:00</span>
+        </div>
+        <button id="btn-sound" class="pixel-btn icon-btn" title="Toggle Sound">
+          <img id="icon-sound" class="pixel-icon sm" alt="Sound" />
+        </button>
+        <button id="btn-tutorial" class="pixel-btn icon-btn" title="Show Guide">
+          <img id="icon-help" class="pixel-icon sm" alt="Guide" />
+        </button>
+        <button id="btn-modes" class="pixel-btn icon-btn" title="Modes and Stats">
+          <img id="icon-gear" class="pixel-icon sm" alt="Menu" />
+        </button>
+      </div>
+    </header>
+
+    <!-- Single Compact Active Order Bar (revealed once player sells first toy) -->
+    <section id="pinned-quest-strip" class="quest-strip hidden">
+      <div class="quest-strip-left">
+        <img id="icon-quest-pin" class="pixel-icon sm" alt="Order" />
+        <span class="quest-tag">ORDER</span>
+        <span id="pinned-quest-title" class="quest-title">First Holiday Shipment</span>
+      </div>
+      <div class="quest-strip-right">
+        <div class="mini-progress-track">
+          <div id="pinned-quest-fill" class="mini-progress-fill"></div>
+        </div>
+        <span id="pinned-quest-progress" class="quest-progress-text">0 / 3</span>
+        <button id="btn-pinned-claim" class="pixel-btn claim-btn hidden">CLAIM</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left: Cozy Pastel Pixel Workshop Stage -->
+      <section class="canvas-stage-panel">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <img id="icon-stage" class="pixel-icon sm" alt="Workshop" />
+            <span>WORKSHOP FLOOR</span>
+          </div>
+          <div class="stage-hints">
+            <span id="cheer-pill" class="boost-pill">
+              <img id="icon-flame" class="pixel-icon xs" alt="Cheer" />
+              <span id="cheer-label">CHEER: 0%</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="canvas-wrapper" class="canvas-wrapper">
+          <canvas id="workshop-canvas" width="440" height="280"></canvas>
+
+          <!-- Interactive Tutorial Banner -->
+          <div id="tutorial-banner" class="tutorial-banner hidden">
+            <div class="tutorial-header">
+              <div class="tutorial-title-wrap">
+                <img id="icon-tut-pointer" class="pixel-icon sm" alt="Guide" />
+                <span id="tutorial-step-label">TUTORIAL 1 / 6</span>
+              </div>
+              <div class="tutorial-controls">
+                <span id="tutorial-status-text" class="tutorial-status-pill">0 / 2</span>
+                <button id="btn-tutorial-next" class="pixel-btn primary-btn xs-btn hidden">NEXT</button>
+                <button id="btn-skip-tutorial" class="pixel-btn xs-btn">SKIP</button>
+              </div>
+            </div>
+            <p id="tutorial-text" class="tutorial-text"></p>
+            <div class="tutorial-progress-track">
+              <div id="tutorial-progress-fill" class="tutorial-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Progressive, Unbloated Upgrade Dock -->
+      <aside class="control-dock">
+        <nav class="dock-tabs" role="tablist">
+          <button class="dock-tab active" data-tab="lines" id="tab-btn-lines">
+            <img id="icon-tab-lines" class="pixel-icon sm" alt="Workshop" />
+            <span>WORKSHOP</span>
+          </button>
+          <button class="dock-tab hidden" data-tab="quests" id="tab-btn-quests">
+            <img id="icon-tab-quests" class="pixel-icon sm" alt="Orders" />
+            <span>ORDERS</span>
+            <span id="quest-ready-badge" class="badge-dot hidden"></span>
+          </button>
+          <button class="dock-tab hidden" data-tab="upgrades" id="tab-btn-upgrades">
+            <img id="icon-tab-upgrades" class="pixel-icon sm" alt="Tech" />
+            <span>UPGRADES</span>
+          </button>
+        </nav>
+
+        <div class="dock-body">
+          <div id="tab-lines" class="tab-pane active"></div>
+          <div id="tab-quests" class="tab-pane"></div>
+          <div id="tab-upgrades" class="tab-pane"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Menu / Modes / Stats Modal -->
+  <div id="modal-modes" class="modal-backdrop hidden">
+    <div class="pixel-modal">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <img id="icon-modal-gear" class="pixel-icon md" alt="Workshop Menu" />
+          <h2>WORKSHOP MENU</h2>
+        </div>
+        <button id="btn-close-modes" class="pixel-btn xs-btn">CLOSE</button>
+      </div>
+
+      <div id="modal-stats-summary" class="victory-stats-grid"></div>
+
+      <div class="mode-cards">
+        <button class="mode-card-btn" data-mode="normal">
+          <span class="mode-name">COZY WORKSHOP (NORMAL)</span>
+          <span class="mode-sub">Reach 35,000 Gold to launch the Grand Sleigh and retire as Master Toymaker.</span>
+        </button>
+        <button class="mode-card-btn" data-mode="speedrun">
+          <span class="mode-name">CHRISTMAS EVE RUSH (SPEEDRUN)</span>
+          <span class="mode-sub">Faster belts and live timer. Race to 35,000 Gold as fast as you can!</span>
+        </button>
+        <button class="mode-card-btn" data-mode="endless">
+          <span class="mode-name">ENDLESS NORTH POLE</span>
+          <span class="mode-sub">Relaxed sandbox with no retirement cutoff. Keep expanding forever.</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-hard-reset" class="pixel-btn danger-btn">RESET PROGRESS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory / Retirement Modal -->
+  <div id="modal-victory" class="modal-backdrop hidden">
+    <div class="pixel-modal victory-modal">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <img id="icon-victory-crown" class="pixel-icon lg" alt="Victory" />
+          <h2>GRAND SLEIGH LAUNCHED!</h2>
+        </div>
+      </div>
+      <p class="modal-desc">
+        Every holiday toy reached the sleigh in time for Christmas Eve! You have earned your Master Toymaker title.
+      </p>
+      <div id="victory-stats" class="victory-stats-grid"></div>
+      <div class="modal-footer victory-actions">
+        <button id="btn-continue-endless" class="pixel-btn primary-btn">CONTINUE IN ENDLESS</button>
+        <button id="btn-new-run" class="pixel-btn">NEW RUN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Coach Pointer for DOM Tutorial Targets -->
+  <div id="dom-coach-pointer" class="dom-coach-pointer hidden" aria-hidden="true">
+    <img id="icon-dom-coach" class="pixel-icon md" alt="Click here" />
+    <span id="dom-coach-label" class="dom-coach-label">CLICK!</span>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
